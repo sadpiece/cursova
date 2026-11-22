@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Адмін-панель</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+
+  <body>
+    <div class="main">
+
+      <!-- =========================================================
+           ШАПКА САЙТУ ТА НАВІГАЦІЯ
+      ========================================================= -->
+      <ul id="nav" class="menu">
+        <li class="logo">
+          <a href="index.html" title="На головну">
+            <img src="images/logo.jpg" alt="Логотип" />
+          </a>
+        </li>
+
+        <li><a href="index.html" title="На головну">Головна</a></li>
+        <li><a href="catalog.html" title="Перейти до каталогу">Каталог</a></li>
+        <li><a href="admin.html" class="admin-link">Адмін-панель</a></li>
+        <li><a href="index.html" class="logout-link">Вихід</a></li>
+      </ul>
+
+      <!-- =========================================================
+           КОНТЕНТ
+      ========================================================= -->
+      <div class="content">
+        <h1 class="page-title">Адміністративна панель</h1>
+
+        <div class="admin-tabs">
+          <button type="button" class="tab-btn active" onclick="openAdminTab('tab-info', this)">
+            Інформація
+          </button>
+          <button type="button" class="tab-btn" onclick="openAdminTab('tab-categories', this)">
+            Керування категоріями
+          </button>
+          <button type="button" class="tab-btn" onclick="openAdminTab('tab-products', this)">
+            Керування товарами
+          </button>
+        </div>
+
+        <div id="tab-info" class="admin-panel active">
+          <div class="admin-box">
+            <p>
+              Цей розділ призначений для адміністрування бази даних електронного каталогу дрібної побутової техніки.
+            </p>
+            <ul>
+              <li>У вкладці <strong>Керування категоріями</strong> можна додавати нові категорії товарів, змінювати їхні назви або видаляти.</li>
+              <li>У вкладці <strong>Керування товарами</strong> можна додавати нові позиції до каталогу, редагувати ціни та характеристики або видаляти неактуальні товари.</li>
+            </ul>
+            <div class="admin-stats">
+              <div class="stat-card">
+                <p class="stat-num" id="statCategories">4</p>
+                <p class="stat-text">Категорій у каталозі</p>
+              </div>
+              <div class="stat-card">
+                <p class="stat-num" id="statProducts">3</p>
+                <p class="stat-text">Товарів у таблиці</p>
+              </div>
+              <div class="stat-card">
+                <p class="stat-num">Адміністратор</p>
+                <p class="stat-text">Рівень доступу</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ВКЛАДКА 2: КАТЕГОРІЇ -->
+        <div id="tab-categories" class="admin-panel">
+          <div class="admin-box">
+            <h2>Додати нову категорію</h2>
+            <form method="POST" onsubmit="return addCategory()">
+              <div class="form-group">
+                <label for="catName">Назва категорії:</label>
+                <input type="text" id="catName" name="catName" placeholder="Наприклад: Електрочайники" />
+                <p id="catNameError" class="error"></p>
+              </div>
+              <button type="submit" class="btn">Додати категорію</button>
+            </form>
+          </div>
+
+          <h2 class="admin-subtitle">Список категорій</h2>
+          <div class="table-box">
+            <table class="admin-table" id="categoriesTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Назва категорії</th>
+                  <th>Дії</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td class="cat-name">Мультиварки та скороварки</td>
+                  <td class="actions">
+                    <button type="button" class="btn-small btn-edit" onclick="editCategory(this)">Редагувати</button>
+                    <button type="button" class="btn-small btn-delete" onclick="deleteTableRow(this, 'category')">Видалити</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td class="cat-name">Електрочайники</td>
+                  <td class="actions">
+                    <button type="button" class="btn-small btn-edit" onclick="editCategory(this)">Редагувати</button>
+                    <button type="button" class="btn-small btn-delete" onclick="deleteTableRow(this, 'category')">Видалити</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td class="cat-name">Пилососи та роботи</td>
+                  <td class="actions">
+                    <button type="button" class="btn-small btn-edit" onclick="editCategory(this)">Редагувати</button>
+                    <button type="button" class="btn-small btn-delete" onclick="deleteTableRow(this, 'category')">Видалити</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td class="cat-name">Фени та стайлери</td>
+                  <td class="actions">
+                    <button type="button" class="btn-small btn-edit" onclick="editCategory(this)">Редагувати</button>
+                    <button type="button" class="btn-small btn-delete" onclick="deleteTableRow(this, 'category')">Видалити</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ВКЛАДКА 3: ТОВАРИ -->
+        <div id="tab-products" class="admin-panel">
+          <div class="admin-box">
+            <h2>Додати новий товар</h2>
+            <form id="productForm" method="POST" enctype="multipart/form-data" onsubmit="return addProduct()">
+              <div class="admin-form-grid">
+                <div class="form-group">
+                  <label for="prodName">Назва товару:</label>
+                  <input type="text" id="prodName" name="prodName" placeholder="Наприклад: Мультиварка Tefal..." />
+                  <p id="prodNameError" class="error"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="prodBrand">Виробник:</label>
+                  <input type="text" id="prodBrand" name="prodBrand" placeholder="Наприклад: Tefal" />
+                  <p id="prodBrandError" class="error"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="prodCategory">Категорія:</label>
+                  <select id="prodCategory" name="prodCategory">
+                    <option value="">-- Оберіть категорію --</option>
+                    <option value="Мультиварки та скороварки">Мультиварки та скороварки</option>
+                    <option value="Електрочайники">Електрочайники</option>
+                    <option value="Пилососи та роботи">Пилососи та роботи</option>
+                    <option value="Фени та стайлери">Фени та стайлери</option>
+                  </select>
+                  <p id="prodCatError" class="error"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="prodPrice">Ціна (грн):</label>
+                  <input type="number" id="prodPrice" name="prodPrice" placeholder="Наприклад: 4599" />
+                  <p id="prodPriceError" class="error"></p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="prodDesc">Короткий опис:</label>
+                <textarea id="prodDesc" name="prodDesc" rows="3" placeholder="Введіть характеристики або опис товару..."></textarea>
+                <p id="prodDescError" class="error"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="prodImage">Зображення товару:</label>
+                <input type="file" id="prodImage" name="prodImage" accept="image/*" />
+              </div>
+
+              <button type="submit" class="btn">Додати товар</button>
+            </form>
+          </div>
+
+          <h2 class="admin-subtitle">Список товарів у базі</h2>
+          <div class="table-box">
+            <table class="admin-table" id="productsTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Фото</th>
+                  <th>Назва</th>
+                  <th>Виробник</th>
+                  <th>Категорія</th>
+                  <th>Ціна</th>
+                  <th>Дії</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><img src="images/tefal1.jpg" alt="Tefal" class="mini-img" /></td>
+                  <td class="prod-title">Мультиварка Tefal Spheric Bowl</td>
+                  <td>Tefal</td>
+                  <td>Мультиварки та скороварки</td>
+                  <td class="prod-price">4599 грн</td>
+                  <td class="actions">
+                    <button type="button" class="btn-small btn-edit" onclick="editProduct(this)">Редагувати</button>
+                    <button type="button" class="btn-small btn-delete" onclick="deleteTableRow(this, 'product')">Видалити</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><img src="images/philips1.jpg" alt="Philips" class="mini-img" /></td>
+                  <td class="prod-title">Мультиварка Philips All-in-One</td>
+                  <td>Philips</td>
+                  <td>Мультиварки та скороварки</td>
+                  <td class="prod-price">5299 грн</td>
+                  <td class="actions">
+                    <button type="button" class="btn-small btn-edit" onclick="editProduct(this)">Редагувати</button>
+                    <button type="button" class="btn-small btn-delete" onclick="deleteTableRow(this, 'product')">Видалити</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td><img src="images/bosch.jpg" alt="Bosch" class="mini-img" /></td>
+                  <td class="prod-title">Мультиварка-скороварка Bosch Pro</td>
+                  <td>Bosch</td>
+                  <td>Мультиварки та скороварки</td>
+                  <td class="prod-price">4199 грн</td>
+                  <td class="actions">
+                    <button type="button" class="btn-small btn-edit" onclick="editProduct(this)">Редагувати</button>
+                    <button type="button" class="btn-small btn-delete" onclick="deleteTableRow(this, 'product')">Видалити</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           FOOTER
+      ========================================================= -->
+      <div class="footer">© 2026 Грінченко Д.О.</div>
+    </div>
+
+    <script src="js/admin.js"></script>
+  </body>
+</html>

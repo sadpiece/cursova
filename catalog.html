@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мультиварки - Магазин дрібної побутової техніки</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="main">
+
+      <!-- =========================================================
+           ШАПКА САЙТУ ТА НАВІГАЦІЯ
+      ========================================================= -->
+      <ul id="nav" class="menu">
+        <li class="logo">
+          <a href="index.html" title="На головну">
+            <img src="images/logo.jpg" alt="Логотип" />
+          </a>
+        </li>
+
+        <li><a href="index.html" title="На головну">Головна</a></li>
+
+        <li>
+          <a href="#" title="Техніка для приготування їжі">Для кухні ▾</a>
+          <ul>
+            <li><a href="catalog.html">Мультиварки та скороварки</a></li>
+            <li><a href="#">Електрочайники</a></li>
+            <li><a href="#">Кавоварки та кавомолки</a></li>
+            <li><a href="#">Блендери та міксери</a></li>
+            <li><a href="#">Мікрохвильові печі</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#" title="Прилади для прибирання та догляду за речами">Для дому ▾</a>
+          <ul>
+            <li><a href="#">Пилососи та роботи</a></li>
+            <li><a href="#">Праски та відпарювачі</a></li>
+            <li><a href="#">Зволожувачі повітря</a></li>
+            <li><a href="#">Обігрівачі</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#" title="Прилади для догляду за собою">Краса та здоров'я ▾</a>
+          <ul>
+            <li><a href="#">Фени та стайлери</a></li>
+            <li><a href="#">Машинки для стрижки</a></li>
+            <li><a href="#">Електробритви</a></li>
+            <li><a href="#">Ваги підлогові</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="about.html" title="Інформація для клієнтів">Покупцям ▾</a>
+          <ul>
+            <li><a href="about.html#delivery">Доставка та оплата</a></li>
+            <li><a href="about.html#warranty">Гарантія та сервіс</a></li>
+            <li><a href="catalog.html">Акції та знижки</a></li>
+            <li><a href="about.html#contacts">Про нас та контакти</a></li>
+          </ul>
+        </li>
+
+        <li><a href="admin.html" class="admin-link">Адмін-панель</a></li>
+        <li><a href="index.html" class="logout-link">Вихід</a></li>
+      </ul>
+
+      <!-- =========================================================
+          СЛАЙДЕР
+      ========================================================= -->
+      <div class="slider">
+        <div class="item">
+          <div class="slide-box">
+            <img src="images/tefal1.jpg" alt="Мультиварка Tefal" class="slide-img" />
+            <div class="slide-text">
+              <p class="badge">Хіт продажу</p>
+              <h2>Мультиварка Tefal Spheric Bowl</h2>
+              <p>Технологія сферичної чаші для рівномірного пропікання.</p>
+              <div class="slide-price">4 599 грн <s class="old-price">5 199 грн</s></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="slide-box">
+            <img src="images/philips1.jpg" alt="Мультиварка Philips" class="slide-img" />
+            <div class="slide-text">
+              <p class="badge">Новинка</p>
+              <h2>Мультиварка Philips All-in-One</h2>
+              <p>Швидке приготування під тиском та інтелектуальний контроль.</p>
+              <div class="slide-price">5 299 грн</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="slide-box">
+            <img src="images/bosch.jpg" alt="Мультиварка Bosch" class="slide-img" />
+            <div class="slide-text">
+              <p class="badge">Акція -15%</p>
+              <h2>Мультиварка-скороварка Bosch Pro</h2>
+              <p>Німецька надійність та книга на 100 рецептів у комплекті.</p>
+              <div class="slide-price">4 199 грн <s class="old-price">4 899 грн</s></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="slide-box">
+            <img src="images/moulinex.jpg" alt="Мультиварка Moulinex" class="slide-img" />
+            <div class="slide-text">
+              <p class="badge">Вибір покупців</p>
+              <h2>Мультиварка Moulinex Simply Cook</h2>
+              <p>Просте керування в один дотик та функції підтримання тепла.</p>
+              <div class="slide-price">3 499 грн <s class="old-price">3 899 грн</s></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="slide-box">
+            <img src="images/tefal2.jpg" alt="Скороварка Tefal Ultimate" class="slide-img" />
+            <div class="slide-text">
+              <p class="badge">Преміум серія</p>
+              <h2>Скороварка Tefal Ultimate</h2>
+              <p>Максимальна потужність і 45 автоматичних програм приготування.</p>
+              <div class="slide-price">8 999 грн</div>
+            </div>
+          </div>
+        </div>
+
+        <a class="prev" onclick="minusSlide()">&#10094;</a>
+        <a class="next" onclick="plusSlide()">&#10095;</a>
+
+        <div class="dots">
+          <div class="dot" onclick="currentSlide(1)"></div>
+          <div class="dot" onclick="currentSlide(2)"></div>
+          <div class="dot" onclick="currentSlide(3)"></div>
+          <div class="dot" onclick="currentSlide(4)"></div>
+          <div class="dot" onclick="currentSlide(5)"></div>
+        </div>
+      </div>
+
+      <div class="content">
+        <h1 class="page-title">Мультиварки та скороварки</h1>
+
+        <!-- БЛОК ПОШУКУ ТА ФІЛЬТРАЦІЇ -->
+        <div class="filter-bar">
+          <form class="search-form" onsubmit="return handleSearch()">
+            <input type="text" id="searchInput" name="search" placeholder="Пошук за назвою товару..." />
+            <button type="submit" class="btn">Знайти</button>
+          </form>
+
+          <form class="filter-form" onsubmit="return handleFilter()">
+            <label for="brandFilter">Виробник:</label>
+            <select id="brandFilter" name="brand">
+              <option value="all">Усі виробники</option>
+              <option value="Tefal">Tefal</option>
+              <option value="Philips">Philips</option>
+              <option value="Moulinex">Moulinex</option>
+              <option value="Bosch">Bosch</option>
+              <option value="Panasonic">Panasonic</option>
+              <option value="Redmond">Redmond</option>
+              <option value="Rotex">Rotex</option>
+              <option value="Gorenje">Gorenje</option>
+              <option value="Polaris">Polaris</option>
+              <option value="Yummy">Yummy</option>
+              <option value="Russell Hobbs">Russell Hobbs</option>
+            </select>
+            <button type="submit" class="btn btn-dark">Фільтрувати</button>
+            <button type="button" class="btn btn-dark" onclick="resetCatalog()">Скинути</button>
+          </form>
+        </div>
+
+        <!-- СІТКА ТОВАРІВ -->
+        <div class="photorow">
+          <div class="photo">
+            <p><img src="images/tefal1.jpg" alt="Мультиварка Tefal" /></p>
+            <p class="brand">Виробник: Tefal</p>
+            <p class="prod-name">Мультиварка Tefal Spheric Bowl</p>
+            <p class="price">4 599 грн</p>
+            <a href="product.html" class="more-btn">Детальніше</a>
+          </div>
+
+          <div class="photo">
+            <p><img src="images/philips1.jpg" alt="Мультиварка Philips" /></p>
+            <p class="brand">Виробник: Philips</p>
+            <p class="prod-name">Мультиварка Philips All-in-One</p>
+            <p class="price">5 299 грн</p>
+            <a href="product.html" class="more-btn">Детальніше</a>
+          </div>
+
+          <div class="photo">
+            <p><img src="images/moulinex.jpg" alt="Мультиварка Moulinex" /></p>
+            <p class="brand">Виробник: Moulinex</p>
+            <p class="prod-name">Мультиварка Moulinex Simply Cook</p>
+            <p class="price">3 499 грн</p>
+            <a href="product.html" class="more-btn">Детальніше</a>
+          </div>
+
+          <div class="photo">
+            <p><img src="images/bosch.jpg" alt="Мультиварка Bosch" /></p>
+            <p class="brand">Виробник: Bosch</p>
+            <p class="prod-name">Мультиварка-скороварка Bosch Pro</p>
+            <p class="price">4 199 грн</p>
+            <a href="product.html" class="more-btn">Детальніше</a>
+          </div>
+
+          <div class="photo">
+            <p><img src="images/panasonic.jpg" alt="Мультиварка Panasonic" /></p>
+            <p class="brand">Виробник: Panasonic</p>
+            <p class="prod-name">Мультиварка-скороварка Panasonic Smart</p>
+            <p class="price">2 899 грн</p>
+            <a href="product.html" class="more-btn">Детальніше</a>
+          </div>
+
+          <div class="photo">
+            <p><img src="images/redmond.jpg" alt="Мультиварка Redmond" /></p>
+            <p class="brand">Виробник: Redmond</p>
+            <p class="prod-name">Мультиварка Redmond MasterChef</p>
+            <p class="price">3 199 грн</p>
+            <a href="product.html" class="more-btn">Детальніше</a>
+          </div>
+
+          <div class="photo">
+            <p><img src="images/tefal2.jpg" alt="Мультиварка-скороварка Tefal" /></p>
+            <p class="brand">Виробник: Tefal</p>
+            <p class="prod-name">Скороварка Tefal Ultimate</p>
+            <p class="price">8 999 грн</p>
+            <a href="product.html" class="more-btn">Детальніше</a>
+          </div>
+
+          <div class="photo">
+            <p><img src="images/rotex.jpg" alt="Мультиварка Rotex" /></p>
+            <p class="brand">Виробник: Rotex</p>
+            <p class="prod-name">Мультиварка Rotex Standard</p>
+            <p class="price">2 199 грн</p>
+            <a href="product.html" class="more-btn">Детальніше</a>
+          </div>
+
+          <div class="photo">
+            <p><img src="images/gorenje.jpg" alt="Мультиварка Gorenje" /></p>
+            <p class="brand">Виробник: Gorenje</p>
+            <p class="prod-name">Мультиварка Gorenje ChefTouch</p>
+            <p class="price">3 799 грн</p>
+            <a href="product.html" class="more-btn">Детальніше</a>
+          </div>
+
+          <div class="photo">
+            <p><img src="images/polaris.jpg" alt="Мультиварка Polaris" /></p>
+            <p class="brand">Виробник: Polaris</p>
+            <p class="prod-name">Мультиварка Polaris Evo</p>
+            <p class="price">4 899 грн</p>
+            <a href="product.html" class="more-btn">Детальніше</a>
+          </div>
+
+          <div class="photo">
+            <p><img src="images/yummy.jpg" alt="Мультиварка Yummy" /></p>
+            <p class="brand">Виробник: Yummy</p>
+            <p class="prod-name">Мультиварка Yummy Classic</p>
+            <p class="price">1 599 грн</p>
+            <a href="product.html" class="more-btn">Детальніше</a>
+          </div>
+
+          <div class="photo">
+            <p><img src="images/RussellHobbs.jpg" alt="Мультиварка Russell Hobbs" /></p>
+            <p class="brand">Виробник: Russell Hobbs</p>
+            <p class="prod-name">Мультиварка-скороварка Russell Hobbs Family</p>
+            <p class="price">3 299 грн</p>
+            <a href="product.html" class="more-btn">Детальніше</a>
+          </div>
+
+          <p id="noResults" class="no-results">За вашим запитом товарів не знайдено.</p>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           FOOTER
+      ========================================================= -->
+      <div class="footer">© 2026 Грінченко Д.О.</div>
+    </div>
+
+    <script src="js/slider.js"></script>
+    <script src="js/catalog.js"></script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Реєстрація</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="main">
+
+      <ul id="nav" class="menu">
+        <li class="logo">
+          <a href="index.html" title="На головну">
+            <img src="images/logo.jpg" alt="Логотип" />
+          </a>
+        </li>
+
+        <li><a href="index.html" title="На головну">Головна</a></li>
+
+        <li>
+          <a href="#" title="Техніка для приготування їжі">Для кухні ▾</a>
+          <ul>
+            <li><a href="catalog.html">Мультиварки та скороварки</a></li>
+            <li><a href="#">Електрочайники</a></li>
+            <li><a href="#">Кавоварки та кавомолки</a></li>
+            <li><a href="#">Блендери та міксери</a></li>
+            <li><a href="#">Мікрохвильові печі</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#" title="Прилади для прибирання та догляду за речами">Для дому ▾</a>
+          <ul>
+            <li><a href="#">Пилососи та роботи</a></li>
+            <li><a href="#">Праски та відпарювачі</a></li>
+            <li><a href="#">Зволожувачі повітря</a></li>
+            <li><a href="#">Обігрівачі</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#" title="Прилади для догляду за собою">Краса та здоров'я ▾</a>
+          <ul>
+            <li><a href="#">Фени та стайлери</a></li>
+            <li><a href="#">Машинки для стрижки</a></li>
+            <li><a href="#">Електробритви</a></li>
+            <li><a href="#">Ваги підлогові</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="about.html" title="Інформація для клієнтів">Покупцям ▾</a>
+          <ul>
+            <li><a href="about.html#delivery">Доставка та оплата</a></li>
+            <li><a href="about.html#warranty">Гарантія та сервіс</a></li>
+            <li><a href="catalog.html">Акції та знижки</a></li>
+            <li><a href="about.html#contacts">Про нас та контакти</a></li>
+          </ul>
+        </li>
+
+        <li><a href="admin.html" class="admin-link">Адмін-панель</a></li>
+        <li><a href="auth.html" class="auth-link">Вхід</a></li>
+        <li><a href="reg.html" class="reg-link">Реєстрація</a></li>
+      </ul>
+
+      <div class="content">
+        <h1 class="page-title">Створення облікового запису</h1>
+
+        <div class="auth-wrap">
+          <!-- ФОРМА РЕЄСТРАЦІЇ -->
+          <div class="auth-box">
+            <h2>Реєстрація</h2>
+            <form name="regForm" method="POST" onsubmit="return validateRegister()">
+              <div class="form-group">
+                <label for="regName">Ім'я:</label>
+                <input type="text" id="regName" name="name" placeholder="Ваше ім'я..." />
+                <p id="namef" class="error"></p>
+              </div>
+              <div class="form-group">
+                <label for="regEmail">Email:</label>
+                <input type="text" id="regEmail" name="email" placeholder="Ваш email..." />
+                <p id="emailf" class="error"></p>
+              </div>
+              <div class="form-group">
+                <label for="regPass">Пароль:</label>
+                <input type="password" id="regPass" name="password" placeholder="Придумайте пароль..." />
+                <p id="passf" class="error"></p>
+              </div>
+              <div class="form-group">
+                <label for="regPass2">Повторіть пароль:</label>
+                <input type="password" id="regPass2" name="password_confirm" placeholder="Повторіть пароль..." />
+                <p id="pass2f" class="error"></p>
+              </div>
+              <button type="submit" class="btn btn-dark">Зареєструватися</button>
+            </form>
+
+            <p class="auth-switch">
+              Вже маєте обліковий запис? <a href="auth.html">Увійти</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">© 2026 Грінченко Д.О.</div>
+    </div>
+
+    <script src="js/auth.js"></script>
+  </body>
+</html>
