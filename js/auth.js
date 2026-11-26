@@ -1,4 +1,4 @@
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validateRegister() {
   document.getElementById("regNameError").textContent = "";
@@ -8,10 +8,10 @@ function validateRegister() {
 
   let isValid = true;
 
-  const name = document.getElementById("regName").value.trim();
-  const email = document.getElementById("regEmail").value.trim();
-  const pass1 = document.getElementById("regPass").value;
-  const pass2 = document.getElementById("regPass2").value;
+  let name = document.getElementById("regName").value.trim();
+  let email = document.getElementById("regEmail").value.trim();
+  let pass1 = document.getElementById("regPass").value;
+  let pass2 = document.getElementById("regPass2").value;
 
   if (name.length < 2) {
     document.getElementById("regNameError").textContent = "*введіть ім'я (мінімум 2 символи)";
@@ -47,8 +47,8 @@ function validateLogin() {
 
   let isValid = true;
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value;
 
   if (email === "") {
     document.getElementById("loginEmailError").textContent = "*поле Email обов'язкове для заповнення";

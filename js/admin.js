@@ -2,8 +2,8 @@ let nextCategoryId = 5;
 let nextProductId = 4;
 
 function openAdminTab(tabId, clickedButton) {
-  const panels = document.getElementsByClassName("admin-panel");
-  const buttons = document.getElementsByClassName("tab-btn");
+  let panels = document.getElementsByClassName("admin-panel");
+  let buttons = document.getElementsByClassName("tab-btn");
 
   for (let i = 0; i < panels.length; i++) {
     panels[i].classList.remove("active");
@@ -18,20 +18,24 @@ function openAdminTab(tabId, clickedButton) {
 }
 
 function updateAdminStats() {
-  const catRows = document.querySelectorAll("#categoriesTable tbody tr").length;
-  const prodRows = document.querySelectorAll("#productsTable tbody tr").length;
+  let catRows = document.querySelectorAll("#categoriesTable tbody tr").length;
+  let prodRows = document.querySelectorAll("#productsTable tbody tr").length;
 
-  const statCat = document.getElementById("statCategories");
-  const statProd = document.getElementById("statProducts");
+  let statCat = document.getElementById("statCategories");
+  let statProd = document.getElementById("statProducts");
 
-  if (statCat) statCat.textContent = catRows;
-  if (statProd) statProd.textContent = prodRows;
+  if (statCat) {
+    statCat.textContent = catRows;
+  }
+  if (statProd) {
+    statProd.textContent = prodRows;
+  }
 }
 
 function addCategory() {
-  const nameInput = document.getElementById("catName");
-  const errorBox = document.getElementById("catNameError");
-  const catName = nameInput.value.trim();
+  let nameInput = document.getElementById("catName");
+  let errorBox = document.getElementById("catNameError");
+  let catName = nameInput.value.trim();
 
   errorBox.textContent = "";
 
@@ -40,21 +44,20 @@ function addCategory() {
     return false;
   }
 
-  const tbody = document.querySelector("#categoriesTable tbody");
-  const newRow = document.createElement("tr");
-  newRow.innerHTML = `
-    <td>${nextCategoryId}</td>
-    <td class="cat-name">${catName}</td>
-    <td class="actions">
-      <button type="button" class="btn-small btn-edit" onclick="editCategory(this)">Редагувати</button>
-      <button type="button" class="btn-small btn-delete" onclick="deleteTableRow(this, 'category')">Видалити</button>
-    </td>
-  `;
+  let tbody = document.querySelector("#categoriesTable tbody");
+  let newRow = document.createElement("tr");
+  newRow.innerHTML =
+    "<td>" + nextCategoryId + "</td>" +
+    '<td class="cat-name">' + catName + "</td>" +
+    '<td class="actions">' +
+    '<button type="button" class="btn-small btn-edit" onclick="editCategory(this)">Редагувати</button>' +
+    '<button type="button" class="btn-small btn-delete" onclick="deleteTableRow(this, \'category\')">Видалити</button>' +
+    "</td>";
   tbody.appendChild(newRow);
   nextCategoryId++;
 
-  const categorySelect = document.getElementById("prodCategory");
-  const newOption = document.createElement("option");
+  let categorySelect = document.getElementById("prodCategory");
+  let newOption = document.createElement("option");
   newOption.value = catName;
   newOption.textContent = catName;
   categorySelect.appendChild(newOption);
@@ -72,11 +75,11 @@ function addProduct() {
   document.getElementById("prodPriceError").textContent = "";
   document.getElementById("prodDescError").textContent = "";
 
-  const name = document.getElementById("prodName").value.trim();
-  const brand = document.getElementById("prodBrand").value.trim();
-  const category = document.getElementById("prodCategory").value;
-  const price = document.getElementById("prodPrice").value.trim();
-  const desc = document.getElementById("prodDesc").value.trim();
+  let name = document.getElementById("prodName").value.trim();
+  let brand = document.getElementById("prodBrand").value.trim();
+  let category = document.getElementById("prodCategory").value;
+  let price = document.getElementById("prodPrice").value.trim();
+  let desc = document.getElementById("prodDesc").value.trim();
 
   let isValid = true;
 
@@ -109,20 +112,19 @@ function addProduct() {
     return false;
   }
 
-  const tbody = document.querySelector("#productsTable tbody");
-  const newRow = document.createElement("tr");
-  newRow.innerHTML = `
-    <td>${nextProductId}</td>
-    <td><img src="images/tefal1.jpg" alt="${name}" class="mini-img" /></td>
-    <td class="prod-title">${name}</td>
-    <td>${brand}</td>
-    <td>${category}</td>
-    <td class="prod-price">${price} грн</td>
-    <td class="actions">
-      <button type="button" class="btn-small btn-edit" onclick="editProduct(this)">Редагувати</button>
-      <button type="button" class="btn-small btn-delete" onclick="deleteTableRow(this, 'product')">Видалити</button>
-    </td>
-  `;
+  let tbody = document.querySelector("#productsTable tbody");
+  let newRow = document.createElement("tr");
+  newRow.innerHTML =
+    "<td>" + nextProductId + "</td>" +
+    '<td><img src="images/tefal1.jpg" alt="' + name + '" class="mini-img" /></td>' +
+    '<td class="prod-title">' + name + "</td>" +
+    "<td>" + brand + "</td>" +
+    "<td>" + category + "</td>" +
+    '<td class="prod-price">' + price + " грн</td>" +
+    '<td class="actions">' +
+    '<button type="button" class="btn-small btn-edit" onclick="editProduct(this)">Редагувати</button>' +
+    '<button type="button" class="btn-small btn-delete" onclick="deleteTableRow(this, \'product\')">Видалити</button>' +
+    "</td>";
   tbody.appendChild(newRow);
   nextProductId++;
 
@@ -133,16 +135,16 @@ function addProduct() {
 }
 
 function editCategory(button) {
-  const row = button.closest("tr");
-  const titleCell = row.querySelector(".cat-name");
-  const oldName = titleCell.textContent;
-  const newName = prompt("Введіть нову назву категорії:", oldName);
+  let row = button.parentNode.parentNode;
+  let titleCell = row.querySelector(".cat-name");
+  let oldName = titleCell.textContent;
+  let newName = prompt("Введіть нову назву категорії:", oldName);
 
   if (newName !== null && newName.trim().length >= 2) {
-    const cleanName = newName.trim();
+    let cleanName = newName.trim();
     titleCell.textContent = cleanName;
 
-    const categorySelect = document.getElementById("prodCategory");
+    let categorySelect = document.getElementById("prodCategory");
     for (let i = 0; i < categorySelect.options.length; i++) {
       if (categorySelect.options[i].value === oldName) {
         categorySelect.options[i].value = cleanName;
@@ -153,32 +155,36 @@ function editCategory(button) {
 }
 
 function editProduct(button) {
-  const row = button.closest("tr");
-  const titleCell = row.querySelector(".prod-title");
-  const priceCell = row.querySelector(".prod-price");
+  let row = button.parentNode.parentNode;
+  let titleCell = row.querySelector(".prod-title");
+  let priceCell = row.querySelector(".prod-price");
 
-  const newTitle = prompt("Нова назва товару:", titleCell.textContent);
+  let newTitle = prompt("Нова назва товару:", titleCell.textContent);
   if (newTitle !== null && newTitle.trim().length >= 2) {
     titleCell.textContent = newTitle.trim();
   }
 
-  const currentPrice = priceCell.textContent.replace(" грн", "").trim();
-  const newPrice = prompt("Нова ціна (грн):", currentPrice);
+  let currentPrice = priceCell.textContent.replace(" грн", "").trim();
+  let newPrice = prompt("Нова ціна (грн):", currentPrice);
   if (newPrice !== null && newPrice.trim() !== "" && Number(newPrice) > 0) {
     priceCell.textContent = newPrice.trim() + " грн";
   }
 }
 
 function deleteTableRow(button, type) {
-  const text = type === "category" ? "цю категорію" : "цей товар";
-  const confirmed = confirm("Ви впевнені, що хочете видалити " + text + "?");
+  let text = "цей товар";
+  if (type === "category") {
+    text = "цю категорію";
+  }
+
+  let confirmed = confirm("Ви впевнені, що хочете видалити " + text + "?");
 
   if (confirmed) {
-    const row = button.closest("tr");
+    let row = button.parentNode.parentNode;
 
     if (type === "category") {
-      const catName = row.querySelector(".cat-name").textContent;
-      const categorySelect = document.getElementById("prodCategory");
+      let catName = row.querySelector(".cat-name").textContent;
+      let categorySelect = document.getElementById("prodCategory");
       for (let i = 0; i < categorySelect.options.length; i++) {
         if (categorySelect.options[i].value === catName) {
           categorySelect.remove(i);
