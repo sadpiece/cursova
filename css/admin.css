@@ -1,3 +1,4 @@
+/* Вкладки адмін-панелі */
 .admin-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -36,6 +37,7 @@
   display: block;
 }
 
+/* Блоки та статистика */
 .admin-box {
   background-color: #ffffff;
   border: 1px solid #e0e0e0;
@@ -93,6 +95,7 @@
   margin-bottom: 0;
 }
 
+/* Форми в адмінці */
 .admin-form-grid {
   display: flex;
   flex-wrap: wrap;
@@ -110,7 +113,7 @@
   border: 1px solid #ced4da;
   border-radius: 4px;
   font-size: 14px;
-  font-family: sans-serif;
+  font-family: inherit;
 }
 
 .admin-box select:focus, .admin-box textarea:focus {
@@ -124,6 +127,7 @@
   color: #343a40;
 }
 
+/* Таблиці */
 .table-box {
   background-color: #ffffff;
   border: 1px solid #e0e0e0;
@@ -163,6 +167,7 @@
   background-color: #ffffff;
 }
 
+/* Кнопки дій */
 .actions {
   white-space: nowrap;
 }

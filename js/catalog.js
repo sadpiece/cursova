@@ -1,8 +1,8 @@
 function handleSearch() {
-  let query = document.getElementById("searchInput").value.trim();
+  const query = document.getElementById("searchInput").value.trim();
 
   if (query.length > 0 && query.length < 2) {
-    alert("Будь ласка, введіть щонайменше 2 символи для пошуку товару.");
+    alert("Введіть щонайменше 2 символи для пошуку.");
     return false;
   }
 
@@ -12,7 +12,7 @@ function handleSearch() {
 
 function handleFilter() {
   filterCatalog();
-  return false; // Забороняємо сторінці перезавантажуватися
+  return false;
 }
 
 function resetCatalog() {
@@ -22,45 +22,30 @@ function resetCatalog() {
 }
 
 function filterCatalog() {
-  let query = document.getElementById("searchInput").value.trim().toLowerCase();
-  let selectedBrand = document.getElementById("brandFilter").value.toLowerCase();
-  let products = document.getElementsByClassName("photo");
-  let noResultsMsg = document.getElementById("noResults");
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const selectedBrand = document.getElementById("brandFilter").value.toLowerCase();
+  const products = document.getElementsByClassName("photo");
+  const noResults = document.getElementById("noResults");
 
   let visibleCount = 0;
 
   for (let i = 0; i < products.length; i++) {
-    let card = products[i];
-    let productName = card.querySelector(".prod-name").textContent.toLowerCase();
-    let brandText = card.querySelector(".brand").textContent.toLowerCase();
+    const card = products[i];
+    const productName = card.querySelector(".prod-name").textContent.toLowerCase();
+    const brandText = card.querySelector(".brand").textContent.toLowerCase();
 
-    let matchesSearch = false;
-    if (query === "") {
-      matchesSearch = true; // Якщо пошук порожній, підходять усі товари
-    } else if (productName.includes(query)) {
-      matchesSearch = true; // Якщо у назві є введене слово
-    }
+    const matchesSearch = query === "" || productName.includes(query);
+    const matchesBrand = selectedBrand === "all" || brandText.includes(selectedBrand);
 
-    let matchesBrand = false;
-    if (selectedBrand === "all") {
-      matchesBrand = true; // Якщо обрано "Усі виробники", підходять усі
-    } else if (brandText.includes(selectedBrand)) {
-      matchesBrand = true; // Якщо виробник збігається з обраним
-    }
-
-    if (matchesSearch === true && matchesBrand === true) {
+    if (matchesSearch && matchesBrand) {
       card.style.display = "block";
-      visibleCount = visibleCount + 1;
+      visibleCount++;
     } else {
       card.style.display = "none";
     }
   }
 
-  if (noResultsMsg) {
-    if (visibleCount === 0) {
-      noResultsMsg.style.display = "block";
-    } else {
-      noResultsMsg.style.display = "none";
-    }
+  if (noResults) {
+    noResults.style.display = visibleCount === 0 ? "block" : "none";
   }
 }

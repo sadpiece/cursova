@@ -7,37 +7,38 @@ startAutoSlide();
 function startAutoSlide() {
   clearInterval(slideTimer);
   slideTimer = setInterval(function () {
-    showSlides((slideIndex += 1));
+    slideIndex++;
+    showSlides(slideIndex);
   }, 5000);
 }
 
 function plusSlide() {
-  showSlides((slideIndex += 1));
+  slideIndex++;
+  showSlides(slideIndex);
   startAutoSlide();
 }
 
 function minusSlide() {
-  showSlides((slideIndex -= 1));
+  slideIndex--;
+  showSlides(slideIndex);
   startAutoSlide();
 }
 
 function currentSlide(n) {
-  showSlides((slideIndex = n));
+  slideIndex = n;
+  showSlides(slideIndex);
   startAutoSlide();
 }
 
 function showSlides(n) {
-  let slides = document.getElementsByClassName("item");
-  let dots = document.getElementsByClassName("dot");
+  const slides = document.getElementsByClassName("item");
+  const dots = document.getElementsByClassName("dot");
 
-  if (slides.length === 0) {
-    return;
-  }
+  if (slides.length === 0) return;
 
   if (n > slides.length) {
     slideIndex = 1;
   }
-
   if (n < 1) {
     slideIndex = slides.length;
   }
@@ -51,7 +52,6 @@ function showSlides(n) {
   }
 
   slides[slideIndex - 1].style.display = "block";
-
   if (dots[slideIndex - 1]) {
     dots[slideIndex - 1].classList.add("active");
   }

@@ -6,9 +6,10 @@
     <title>Реєстрація</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
+
   <body>
     <div class="main">
-
+      <!-- Навігація -->
       <ul id="nav" class="menu">
         <li class="logo">
           <a href="index.html" title="На головну">
@@ -64,33 +65,33 @@
         <li><a href="reg.html" class="reg-link">Реєстрація</a></li>
       </ul>
 
+      <!-- Основний контент -->
       <div class="content">
         <h1 class="page-title">Створення облікового запису</h1>
 
         <div class="auth-wrap">
-          <!-- ФОРМА РЕЄСТРАЦІЇ -->
           <div class="auth-box">
             <h2>Реєстрація</h2>
             <form name="regForm" method="POST" onsubmit="return validateRegister()">
               <div class="form-group">
                 <label for="regName">Ім'я:</label>
                 <input type="text" id="regName" name="name" placeholder="Ваше ім'я..." />
-                <p id="namef" class="error"></p>
+                <p id="regNameError" class="error"></p>
               </div>
               <div class="form-group">
                 <label for="regEmail">Email:</label>
                 <input type="text" id="regEmail" name="email" placeholder="Ваш email..." />
-                <p id="emailf" class="error"></p>
+                <p id="regEmailError" class="error"></p>
               </div>
               <div class="form-group">
                 <label for="regPass">Пароль:</label>
                 <input type="password" id="regPass" name="password" placeholder="Придумайте пароль..." />
-                <p id="passf" class="error"></p>
+                <p id="regPassError" class="error"></p>
               </div>
               <div class="form-group">
                 <label for="regPass2">Повторіть пароль:</label>
                 <input type="password" id="regPass2" name="password_confirm" placeholder="Повторіть пароль..." />
-                <p id="pass2f" class="error"></p>
+                <p id="regPass2Error" class="error"></p>
               </div>
               <button type="submit" class="btn btn-dark">Зареєструватися</button>
             </form>
@@ -102,6 +103,7 @@
         </div>
       </div>
 
+      <!-- Футер -->
       <div class="footer">© 2026 Грінченко Д.О.</div>
     </div>
 
