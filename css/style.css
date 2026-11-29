@@ -757,6 +757,43 @@ input, select, textarea, button {
 
 /* Адаптивність */
 @media (max-width: 768px) {
+  #nav {
+    text-align: left;
+    padding: 8px 10px;
+  }
+
+  #nav li {
+    display: block;
+    margin: 2px 0;
+  }
+
+  #nav li.logo {
+    margin-right: 0;
+    text-align: center;
+  }
+
+  #nav li a {
+    padding: 10px 12px;
+  }
+
+  #nav li a.admin-link {
+    padding: 9px 12px;
+  }
+
+  #nav ul {
+    position: static;
+    width: 100%;
+    border: none;
+    background-color: #495057;
+    text-align: left;
+    padding: 0;
+  }
+
+  #nav ul a {
+    color: #ffffff;
+    padding-left: 24px;
+  }
+
   .content {
     padding: 20px 15px 35px;
   }
@@ -768,7 +805,7 @@ input, select, textarea, button {
 
   .slide-box {
     flex-direction: column;
-    padding: 20px 60px;
+    padding: 20px 52px;
     gap: 15px;
     text-align: center;
   }
@@ -782,25 +819,41 @@ input, select, textarea, button {
     height: 160px;
   }
 
+  .slider .prev, .slider .next {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    font-size: 18px;
+  }
+
   .slider .prev {
-    left: 10px;
+    left: 8px;
   }
 
   .slider .next {
-    right: 10px;
+    right: 8px;
   }
 
   .filter-bar {
     flex-direction: column;
     align-items: stretch;
+    padding: 15px;
   }
 
   .search-form, .filter-form {
     flex-wrap: wrap;
   }
 
+  .filter-bar input[type="text"], .filter-bar select {
+    flex: 1;
+    min-width: 160px;
+  }
+
   .photo, .cat-card, .adv-card {
     width: 100%;
+    min-width: 0;
   }
 
   .auth-box {
@@ -810,5 +863,27 @@ input, select, textarea, button {
 
   .product-box, .specs-box, .about-box {
     padding: 20px;
+    gap: 20px;
   }
-}
+
+  .product-img, .product-info, .about-info, .about-map, .info-card {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .specs-table,
+  .specs-table tbody,
+  .specs-table tr,
+  .specs-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .specs-table tr {
+    border-bottom: 1px solid #e0e0e0;
+    padding: 8px 0;
+  }
+
+  .specs-table td {
+    border-bottom: none;
