@@ -198,3 +198,24 @@
 .btn-delete:hover {
   background-color: #a93226;
 }
+
+/* Адаптивність */
+@media (max-width: 768px) {
+  .admin-box {
+    padding: 20px 15px;
+  }
+
+  .admin-tabs {
+    flex-direction: column;
+  }
+
+  .tab-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .stat-card,
+  .admin-form-grid .form-group {
+    min-width: 100%;
+  }
+}
