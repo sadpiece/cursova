@@ -1,4 +1,4 @@
-let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validateRegister() {
   document.getElementById("regNameError").textContent = "";
@@ -8,10 +8,10 @@ function validateRegister() {
 
   let isValid = true;
 
-  let name = document.getElementById("regName").value.trim();
-  let email = document.getElementById("regEmail").value.trim();
-  let pass1 = document.getElementById("regPass").value;
-  let pass2 = document.getElementById("regPass2").value;
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const pass1 = document.getElementById("regPass").value;
+  const pass2 = document.getElementById("regPass2").value;
 
   if (name.length < 2) {
     document.getElementById("regNameError").textContent = "*введіть ім'я (мінімум 2 символи)";
@@ -23,7 +23,7 @@ function validateRegister() {
     isValid = false;
   }
 
-  if (pass1.length < 6) {
+  if (pass1.length < 6 || pass1.trim().length === 0) {
     document.getElementById("regPassError").textContent = "*пароль має містити щонайменше 6 символів";
     isValid = false;
   }
@@ -47,8 +47,8 @@ function validateLogin() {
 
   let isValid = true;
 
-  let email = document.getElementById("email").value.trim();
-  let password = document.getElementById("password").value;
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
   if (email === "") {
     document.getElementById("loginEmailError").textContent = "*поле Email обов'язкове для заповнення";
@@ -58,7 +58,7 @@ function validateLogin() {
     isValid = false;
   }
 
-  if (password === "") {
+  if (password.trim() === "") {
     document.getElementById("loginPassError").textContent = "*поле Пароль обов'язкове для заповнення";
     isValid = false;
   }
