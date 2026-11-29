@@ -24,8 +24,13 @@ function updateAdminStats() {
   const statCat = document.getElementById("statCategories");
   const statProd = document.getElementById("statProducts");
 
-  if (statCat) statCat.textContent = catRows;
-  if (statProd) statProd.textContent = prodRows;
+  if (statCat) {
+    statCat.textContent = catRows;
+  }
+
+  if (statProd) {
+    statProd.textContent = prodRows;
+  }
 }
 
 function categoryExists(name, ignoreCell) {
@@ -214,7 +219,9 @@ function editCategory(button) {
   const oldName = titleCell.textContent.trim();
   const newName = prompt("Введіть нову назву категорії:", oldName);
 
-  if (newName === null) return;
+  if (newName === null) {
+    return;
+  }
 
   const cleanName = newName.trim();
   if (cleanName.length < 2) {
@@ -252,7 +259,9 @@ function editProduct(button) {
   const priceCell = row.querySelector(".prod-price");
 
   const newTitle = prompt("Нова назва товару:", titleCell.textContent);
-  if (newTitle === null) return;
+  if (newTitle === null) {
+    return;
+  }
 
   if (newTitle.trim().length < 2) {
     alert("Назва товару має містити мінімум 2 символи.");
@@ -262,7 +271,9 @@ function editProduct(button) {
 
   const currentPrice = priceCell.textContent.replace(" грн", "").trim();
   const newPrice = prompt("Нова ціна (грн):", currentPrice);
-  if (newPrice === null) return;
+  if (newPrice === null) {
+    return;
+  }
 
   const parsedPrice = Number(newPrice.trim());
   if (newPrice.trim() !== "" && !Number.isNaN(parsedPrice) && parsedPrice > 0) {
@@ -273,7 +284,11 @@ function editProduct(button) {
 }
 
 function deleteTableRow(button, type) {
-  const text = type === "category" ? "цю категорію" : "цей товар";
+  let text = "цей товар";
+  if (type === "category") {
+    text = "цю категорію";
+  }
+
   const confirmed = confirm("Ви впевнені, що хочете видалити " + text + "?");
 
   if (confirmed) {
@@ -290,6 +305,10 @@ function deleteTableRow(button, type) {
       }
     }
 
+    row.remove();
+    updateAdminStats();
+  }
+}
     row.remove();
     updateAdminStats();
   }
