@@ -1,5 +1,5 @@
 function handleSearch() {
-  let query = document.getElementById("searchInput").value.trim();
+  const query = document.getElementById("searchInput").value.trim();
 
   if (query.length > 0 && query.length < 2) {
     alert("Введіть щонайменше 2 символи для пошуку.");
@@ -22,17 +22,21 @@ function resetCatalog() {
 }
 
 function filterCatalog() {
-  let query = document.getElementById("searchInput").value.trim().toLowerCase();
-  let selectedBrand = document.getElementById("brandFilter").value.toLowerCase();
-  let products = document.getElementsByClassName("photo");
-  let noResults = document.getElementById("noResults");
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const selectedBrand = document.getElementById("brandFilter").value.toLowerCase();
+  const products = document.getElementsByClassName("photo");
+  const noResults = document.getElementById("noResults");
 
   let visibleCount = 0;
 
   for (let i = 0; i < products.length; i++) {
-    let card = products[i];
-    let productName = card.querySelector(".prod-name").textContent.toLowerCase();
-    let brandText = card.querySelector(".brand").textContent.toLowerCase();
+    const card = products[i];
+    const productName = card.querySelector(".prod-name").textContent.toLowerCase();
+    const brandText = card
+      .querySelector(".brand")
+      .textContent.toLowerCase()
+      .replace("виробник:", "")
+      .trim();
 
     let matchesSearch = false;
     if (query === "" || productName.includes(query)) {
@@ -40,7 +44,7 @@ function filterCatalog() {
     }
 
     let matchesBrand = false;
-    if (selectedBrand === "all" || brandText.includes(selectedBrand)) {
+    if (selectedBrand === "all" || brandText === selectedBrand) {
       matchesBrand = true;
     }
 
